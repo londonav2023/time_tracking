@@ -1,8 +1,7 @@
 # Build the app and publish it to GitHub Pages.
 # One-time setup: repo Settings -> Pages -> Source: "GitHub Actions".
-# Firebase web config comes from repo Settings -> Secrets and variables ->
-# Actions -> *Variables* tab (these values are public identifiers, not secrets).
-# Without them the published site runs in local demo mode.
+# Firebase web config lives in src/firebaseConfig.js; optional overrides from
+# repo Settings -> Secrets and variables -> Actions -> Variables.
 name: Deploy to GitHub Pages
 
 on:

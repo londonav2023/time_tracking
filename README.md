@@ -16,8 +16,9 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:5173. With no Firebase config the app runs in **demo mode**: any email/password logs in,
-and data is kept only in that browser (localStorage). This is useful for trying it out. It does not sync between devices.
+Open http://localhost:5173. This connects to the real Firebase project configured in `src/firebaseConfig.js`.
+To try it without touching real data, run `npm run dev:demo` instead: **demo mode** accepts any email/password
+and keeps data only in that browser (localStorage), with no sync between devices.
 
 ## 2. Going live on your own Firebase project (one-time, ~15 minutes)
 
@@ -27,14 +28,12 @@ and data is kept only in that browser (localStorage). This is useful for trying 
 4. **Block self-registration:** Authentication → Settings → *User actions* → uncheck **Enable create (sign-up)**.
    (Without this, anyone holding your public API key could create an account through the REST API. They still could not see your data.)
 5. **Firestore Database** → Create database → production mode → pick a region close to you (e.g. `europe-west`).
-6. **Register a web app:** Project settings → General → *Your apps* → `</>` Web. Copy the config values into a new file:
-   ```bash
-   cp .env.example .env.local      # then fill in the VITE_FIREBASE_* values
-   ```
+6. **Register a web app:** Project settings → General → *Your apps* → `</>` Web, then choose *Config* and copy the values
+   into `src/firebaseConfig.js`. These values are public identifiers, so committing them is fine. To override them per
+   machine, use `.env.local` (see `.env.example`).
 7. **Connect the CLI and deploy** (the CLI is already a dev dependency):
    ```bash
    npx firebase login
-   npx firebase use --add          # choose your project, alias "default"
    npm run deploy                  # builds, then deploys hosting + firestore.rules + indexes
    ```
    The site is served at `https://<project-id>.web.app`.
@@ -53,8 +52,9 @@ The app still uses Firebase for login and data; only the web page is served from
 1. Do steps 1–6 above, and deploy the database rules once: `npx firebase login`, `npx firebase use --add`, then
    `npx firebase deploy --only firestore` (rules + index).
 2. GitHub repo → **Settings → Pages** → *Source*: **GitHub Actions**.
-3. GitHub repo → **Settings → Secrets and variables → Actions → Variables** tab: add the six `VITE_FIREBASE_*`
-   values from your web-app config. They are public identifiers, not secrets. Without them the site runs in demo mode.
+3. The Firebase config is already in `src/firebaseConfig.js`, so there are no GitHub variables to set.
+   You can also paste the rules into Firestore → Rules and create the index (`daily_entries`: `user_id` ↑, `work_date` ↑)
+   in Firestore → Indexes, without using the CLI.
 4. Firebase console → **Authentication → Settings → Authorized domains** → add `londonav2023.github.io`.
 5. GitHub → **Actions** → *Deploy to GitHub Pages* → **Run workflow**. It also runs on every push to `main`
    or `claude/zen-pascal-6p582t`.
