@@ -2,7 +2,10 @@
 import { rtlText } from './bidi.js';
 import { displayDate, formatHM } from './time.js';
 
-const FONT_URLS = { regular: '/fonts/Rubik-Regular.ttf', bold: '/fonts/Rubik-Bold.ttf' };
+const FONT_URLS = {
+  regular: `${import.meta.env.BASE_URL}fonts/Rubik-Regular.ttf`,
+  bold: `${import.meta.env.BASE_URL}fonts/Rubik-Bold.ttf`,
+};
 let pdfMakePromise = null;
 
 async function toBase64(url) {

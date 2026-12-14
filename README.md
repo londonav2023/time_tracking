@@ -46,6 +46,20 @@ and data is kept only in that browser (localStorage). This is useful for trying 
 
 On your phone, open the site and use **Add to Home Screen** to get an app-like icon.
 
+### Alternative: host on GitHub Pages instead of Firebase Hosting
+
+The app still uses Firebase for login and data; only the web page is served from GitHub.
+
+1. Do steps 1–6 above, and deploy the database rules once: `npx firebase login`, `npx firebase use --add`, then
+   `npx firebase deploy --only firestore` (rules + index).
+2. GitHub repo → **Settings → Pages** → *Source*: **GitHub Actions**.
+3. GitHub repo → **Settings → Secrets and variables → Actions → Variables** tab: add the six `VITE_FIREBASE_*`
+   values from your web-app config. They are public identifiers, not secrets. Without them the site runs in demo mode.
+4. Firebase console → **Authentication → Settings → Authorized domains** → add `londonav2023.github.io`.
+5. GitHub → **Actions** → *Deploy to GitHub Pages* → **Run workflow**. It also runs on every push to `main`
+   or `claude/zen-pascal-6p582t`.
+   The site is then at **https://londonav2023.github.io/time_tracking/**.
+
 ## 3. How it works (things worth knowing)
 
 * **First run:** go to **הגדרות (Settings)** and add at least one project and one task type before using the timer.

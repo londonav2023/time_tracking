@@ -48,7 +48,7 @@ function Main({ user }) {
       <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/90 backdrop-blur">
         <div className="flex items-center justify-between gap-3 px-4 py-3">
           <div className="flex items-center gap-2">
-            <img src="/icon.svg" alt="" className="h-8 w-8" />
+            <img src={`${import.meta.env.BASE_URL}icon.svg`} alt="" className="h-8 w-8" />
             <span className="text-lg font-bold text-slate-900">מעקב שעות</span>
           </div>
           <nav className="hidden gap-1 sm:flex">

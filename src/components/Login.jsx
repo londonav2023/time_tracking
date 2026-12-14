@@ -40,7 +40,7 @@ export default function Login() {
     <div className="flex min-h-screen items-center justify-center p-4">
       <form onSubmit={submit} className="card w-full max-w-sm space-y-4" noValidate>
         <div className="text-center">
-          <img src="/icon.svg" alt="" className="mx-auto mb-3 h-14 w-14" />
+          <img src={`${import.meta.env.BASE_URL}icon.svg`} alt="" className="mx-auto mb-3 h-14 w-14" />
           <h1 className="text-2xl font-bold text-slate-900">מעקב שעות</h1>
           <p className="mt-1 text-sm text-slate-500">כניסה לחשבון</p>
         </div>
