@@ -1,0 +1,63 @@
+rules_version = '2';
+
+// Security rules for the time-tracking app (spec §6), hardened:
+//  * every document carries user_id; only that user may read/write it;
+//  * user_id cannot be changed on update;
+//  * reads of a not-yet-existing document are allowed only for the owner's
+//    own key (the spec's single rule denied those, which breaks first use);
+//  * OPTIONAL single-user lock: put your UID in allowedUser() below.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+      // Single-user lock (recommended once you know your UID - see README):
+      // return request.auth != null && request.auth.uid == 'PASTE_YOUR_UID_HERE';
+    }
+    function owns(data) {
+      return signedIn() && data.user_id == request.auth.uid;
+    }
+    function ownedCreate() {
+      return owns(request.resource.data);
+    }
+    function ownedUpdate() {
+      return owns(resource.data) && request.resource.data.user_id == resource.data.user_id;
+    }
+
+    match /projects/{id} {
+      allow read, delete: if owns(resource.data);
+      allow create: if ownedCreate() && request.resource.data.name is string;
+      allow update: if ownedUpdate() && request.resource.data.name is string;
+    }
+
+    match /task_types/{id} {
+      allow read, delete: if owns(resource.data);
+      allow create: if ownedCreate() && request.resource.data.name is string;
+      allow update: if ownedUpdate() && request.resource.data.name is string;
+    }
+
+    // One document per user; document id == user id.
+    match /active_timer/{userId} {
+      allow read, write: if signedIn() && request.auth.uid == userId;
+    }
+
+    // Document id == {user_id}_{work_date}_{project_id}_{task_type_id}
+    match /daily_entries/{entryId} {
+      allow list: if owns(resource.data);
+      allow get: if (resource == null && signedIn() && entryId.matches(request.auth.uid + '_.*'))
+        || (resource != null && owns(resource.data));
+      allow delete: if owns(resource.data);
+      allow create: if ownedCreate()
+        && entryId == request.auth.uid + '_' + request.resource.data.work_date + '_'
+                      + request.resource.data.project_id + '_' + request.resource.data.task_type_id
+        && request.resource.data.total_seconds is int
+        && request.resource.data.total_seconds >= 0;
+      allow update: if ownedUpdate()
+        && request.resource.data.work_date == resource.data.work_date
+        && request.resource.data.project_id == resource.data.project_id
+        && request.resource.data.task_type_id == resource.data.task_type_id
+        && request.resource.data.total_seconds is int
+        && request.resource.data.total_seconds >= 0;
+    }
+  }
+}
