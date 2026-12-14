@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Dark mode is driven by a "dark" class on <html> (see src/theme.js). */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @font-face {
   font-family: 'Rubik';
   src: url('/fonts/Rubik-Regular.ttf') format('truetype');
@@ -18,11 +21,11 @@
 }
 
 @utility input {
-  @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-base text-slate-900 shadow-sm outline-none transition focus:border-teal-600 focus:ring-2 focus:ring-teal-600/20 disabled:bg-slate-100 disabled:text-slate-500;
+  @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-base text-slate-900 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-500 shadow-sm outline-none transition focus:border-teal-600 focus:ring-2 focus:ring-teal-600/20 disabled:bg-slate-100 disabled:text-slate-500 dark:disabled:bg-slate-900 dark:disabled:text-slate-400;
 }
 
 @utility label {
-  @apply mb-1 block text-sm font-medium text-slate-600;
+  @apply mb-1 block text-sm font-medium text-slate-600 dark:text-slate-300;
 }
 
 @utility btn {
@@ -34,7 +37,7 @@
 }
 
 @utility btn-secondary {
-  @apply btn border border-slate-300 bg-white text-slate-700 hover:bg-slate-50;
+  @apply btn border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700;
 }
 
 @utility btn-danger {
@@ -42,13 +45,17 @@
 }
 
 @utility btn-ghost {
-  @apply btn px-2 py-1.5 text-slate-600 hover:bg-slate-100;
+  @apply btn px-2 py-1.5 text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800;
 }
 
 @utility card {
-  @apply rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200 sm:p-5;
+  @apply rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800 sm:p-5;
 }
 
 /* Durations, dates and clocks are always left-to-right inside RTL text. */
 .ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
 input[type='date'], input[type='time'], input[type='number'] { direction: ltr; text-align: right; }
+
+/* Native controls (date/time pickers, selects, scrollbars) follow the theme. */
+:root { color-scheme: light; }
+.dark { color-scheme: dark; }

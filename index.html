@@ -6,9 +6,19 @@
     <meta name="theme-color" content="#0f766e" />
     <link rel="icon" type="image/svg+xml" href="./icon.svg" />
     <link rel="manifest" href="./manifest.webmanifest" />
+    <script>
+      // Apply the saved / system theme before first paint (no white flash).
+      (function () {
+        try {
+          var t = localStorage.getItem('tt_theme');
+          if (t !== 'dark' && t !== 'light') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          if (t === 'dark') document.documentElement.classList.add('dark');
+        } catch (e) {}
+      })();
+    </script>
     <title>מעקב שעות</title>
   </head>
-  <body class="bg-slate-100">
+  <body class="bg-slate-100 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

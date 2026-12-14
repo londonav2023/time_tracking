@@ -15,7 +15,7 @@ export default function Dashboard(props) {
     return (
       <div className="card text-center">
         <h2 className="text-lg font-bold">ברוכים הבאים!</h2>
-        <p className="mt-2 text-slate-600">כדי להתחיל, הוסיפו לפחות פרויקט אחד וסוג משימה אחד במסך ההגדרות.</p>
+        <p className="mt-2 text-slate-600 dark:text-slate-300">כדי להתחיל, הוסיפו לפחות פרויקט אחד וסוג משימה אחד במסך ההגדרות.</p>
         <button className="btn-primary mt-4" onClick={goSettings}>למסך ההגדרות</button>
       </div>
     );
@@ -86,7 +86,7 @@ function TimerCard({ timer, projects, taskTypes, activeProjects, activeTasks, no
   }
 
   return (
-    <section className={`card ${running ? 'ring-2 ring-red-200' : ''}`} aria-label="טיימר">
+    <section className={`card ${running ? 'ring-2 ring-red-200 dark:ring-red-900' : ''}`} aria-label="טיימר">
       <div className="grid gap-3 sm:grid-cols-2">
         <Select id="timer-project" label="פרויקט" value={running ? timer.project_id : projectId} onChange={setProjectId}
           options={running ? projects : activeProjects} placeholder="בחירת פרויקט…" disabled={running} />
@@ -99,11 +99,11 @@ function TimerCard({ timer, projects, taskTypes, activeProjects, activeTasks, no
         </div>
       </div>
       <div className="mt-5 flex flex-col items-center gap-4">
-        <div className={`ltr font-mono text-6xl font-bold tabular-nums tracking-tight sm:text-7xl ${running ? 'text-slate-900' : 'text-slate-300'}`} aria-live="off">
+        <div className={`ltr font-mono text-6xl font-bold tabular-nums tracking-tight sm:text-7xl ${running ? 'text-slate-900 dark:text-slate-100' : 'text-slate-300 dark:text-slate-600'}`} aria-live="off">
           {formatHMS(elapsed)}
         </div>
         {running && (
-          <p className="text-sm text-slate-500">
+          <p className="text-sm text-slate-500 dark:text-slate-400">
             התחיל ב-<span className="ltr">{new Date(timer.start_ms).toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit' })}</span>
             {new Date(timer.start_ms).toDateString() !== new Date().toDateString() && <> ({displayDate(toDateStr(timer.start_ms))})</>}
           </p>
@@ -111,7 +111,7 @@ function TimerCard({ timer, projects, taskTypes, activeProjects, activeTasks, no
         {running ? (
           <div className="flex w-full flex-col items-center gap-2">
             <button className="btn w-full max-w-xs bg-red-600 py-4 text-xl text-white hover:bg-red-700" onClick={stop} disabled={busy}>⏹ עצירה ושמירה</button>
-            <button className="btn-ghost text-sm text-slate-500" onClick={discard} disabled={busy}>ביטול ללא שמירה</button>
+            <button className="btn-ghost text-sm text-slate-500 dark:text-slate-400" onClick={discard} disabled={busy}>ביטול ללא שמירה</button>
           </div>
         ) : (
           <button className="btn w-full max-w-xs bg-green-600 py-4 text-xl text-white hover:bg-green-700" onClick={start} disabled={busy}>▶ התחלה</button>
@@ -166,8 +166,8 @@ function ManualEntry({ activeProjects, activeTasks, notify, onError }) {
   return (
     <section className="card">
       <button className="flex w-full items-center justify-between text-start" onClick={() => setOpen(!open)} aria-expanded={open}>
-        <h2 className="text-lg font-bold text-slate-900">➕ הוספת זמן ידנית</h2>
-        <span className="text-slate-400">{open ? '▲' : '▼'}</span>
+        <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">➕ הוספת זמן ידנית</h2>
+        <span className="text-slate-400 dark:text-slate-500">{open ? '▲' : '▼'}</span>
       </button>
       {open && (
         <form onSubmit={submit} className="mt-4 grid gap-3 sm:grid-cols-2">
@@ -176,9 +176,9 @@ function ManualEntry({ activeProjects, activeTasks, notify, onError }) {
             <input id="m-date" className="input" type="date" value={date} max={todayStr()} onChange={(e) => setDate(e.target.value)} />
           </div>
           <div className="flex items-end">
-            <div className="grid w-full grid-cols-2 rounded-lg bg-slate-100 p-1 text-sm">
+            <div className="grid w-full grid-cols-2 rounded-lg bg-slate-100 dark:bg-slate-800 p-1 text-sm">
               {[['duration', 'משך'], ['range', 'שעת התחלה/סיום']].map(([id, l]) => (
-                <button type="button" key={id} onClick={() => setMode(id)} className={`rounded-md py-2 ${mode === id ? 'bg-white font-bold shadow' : 'text-slate-600'}`}>{l}</button>
+                <button type="button" key={id} onClick={() => setMode(id)} className={`rounded-md py-2 ${mode === id ? 'bg-white dark:bg-slate-900 font-bold shadow' : 'text-slate-600 dark:text-slate-300'}`}>{l}</button>
               ))}
             </div>
           </div>
@@ -224,24 +224,24 @@ function TodayEntries({ projects, taskTypes, onError, notify }) {
   return (
     <section className="card">
       <div className="mb-3 flex items-baseline justify-between">
-        <h2 className="text-lg font-bold text-slate-900">הרישומים שלי היום</h2>
-        <span className="text-sm text-slate-500">יום {hebrewDayName(today)}, <span className="ltr">{displayDate(today)}</span></span>
+        <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">הרישומים שלי היום</h2>
+        <span className="text-sm text-slate-500 dark:text-slate-400">יום {hebrewDayName(today)}, <span className="ltr">{displayDate(today)}</span></span>
       </div>
       {entries === null ? (
-        <p className="text-slate-500">טוען…</p>
+        <p className="text-slate-500 dark:text-slate-400">טוען…</p>
       ) : rows.length === 0 ? (
-        <p className="py-6 text-center text-slate-400">עדיין אין רישומים היום.</p>
+        <p className="py-6 text-center text-slate-400 dark:text-slate-500">עדיין אין רישומים היום.</p>
       ) : (
         <>
-          <ul className="divide-y divide-slate-100">
+          <ul className="divide-y divide-slate-100 dark:divide-slate-800">
             {rows.map((e) => (
               <li key={e.id} className="flex items-start gap-3 py-3">
                 <div className="min-w-0 flex-1">
-                  <div className="font-medium text-slate-900">{nameOf(projects, e.project_id)}</div>
-                  <div className="text-sm text-teal-700">{nameOf(taskTypes, e.task_type_id)}</div>
-                  {(e.notes || []).length > 0 && <div className="mt-1 text-sm text-slate-500">{e.notes.join(' · ')}</div>}
+                  <div className="font-medium text-slate-900 dark:text-slate-100">{nameOf(projects, e.project_id)}</div>
+                  <div className="text-sm text-teal-700 dark:text-teal-400">{nameOf(taskTypes, e.task_type_id)}</div>
+                  {(e.notes || []).length > 0 && <div className="mt-1 text-sm text-slate-500 dark:text-slate-400">{e.notes.join(' · ')}</div>}
                 </div>
-                <div className="ltr pt-0.5 font-mono text-lg font-bold tabular-nums text-slate-900">{formatHMS(e.total_seconds)}</div>
+                <div className="ltr pt-0.5 font-mono text-lg font-bold tabular-nums text-slate-900 dark:text-slate-100">{formatHMS(e.total_seconds)}</div>
                 <div className="flex shrink-0 gap-0.5">
                   <button className="btn-ghost" onClick={() => setEditing(e)} aria-label="עריכה" title="עריכה">✏️</button>
                   <button className="btn-ghost" onClick={() => remove(e)} aria-label="מחיקה" title="מחיקה">🗑️</button>
@@ -249,7 +249,7 @@ function TodayEntries({ projects, taskTypes, onError, notify }) {
               </li>
             ))}
           </ul>
-          <div className="mt-2 flex justify-between border-t border-slate-200 pt-3 font-bold">
+          <div className="mt-2 flex justify-between border-t border-slate-200 dark:border-slate-700 pt-3 font-bold">
             <span>סה״כ היום</span>
             <span className="ltr font-mono tabular-nums">{formatHMS(total)}</span>
           </div>
@@ -291,7 +291,7 @@ export function EntryEditor({ entry, projects, taskTypes, onClose, onError, noti
           <label className="label" htmlFor="e-notes">הערות (שורה לכל הערה)</label>
           <textarea id="e-notes" className="input min-h-24" value={notes} onChange={(e) => setNotes(e.target.value)} />
         </div>
-        <p className="text-xs text-slate-500">שינוי תאריך / פרויקט / סוג משימה יאחד את הרישום עם רישום קיים לאותו שילוב, אם יש כזה.</p>
+        <p className="text-xs text-slate-500 dark:text-slate-400">שינוי תאריך / פרויקט / סוג משימה יאחד את הרישום עם רישום קיים לאותו שילוב, אם יש כזה.</p>
         <div className="flex gap-2 pt-1">
           <button className="btn-primary flex-1" disabled={busy}>שמירה</button>
           <button type="button" className="btn-secondary" onClick={onClose}>ביטול</button>

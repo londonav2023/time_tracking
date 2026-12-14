@@ -29,24 +29,24 @@ function ListEditor({ title, items, addLabel, add, update, inUseId, notify, onEr
 
   return (
     <section className="card">
-      <h2 className="mb-3 text-lg font-bold text-slate-900">{title}</h2>
+      <h2 className="mb-3 text-lg font-bold text-slate-900 dark:text-slate-100">{title}</h2>
       <form onSubmit={submit} className="mb-3 flex gap-2">
         <input className="input" value={name} onChange={(e) => setName(e.target.value)} placeholder={addLabel} maxLength={80} aria-label={`הוספה: ${title}`} />
         <button className="btn-primary shrink-0" disabled={!name.trim()}>הוספה</button>
       </form>
-      {active.length === 0 && <p className="py-3 text-center text-sm text-slate-400">אין פריטים פעילים.</p>}
-      <ul className="divide-y divide-slate-100">
+      {active.length === 0 && <p className="py-3 text-center text-sm text-slate-400 dark:text-slate-500">אין פריטים פעילים.</p>}
+      <ul className="divide-y divide-slate-100 dark:divide-slate-800">
         {active.map((i) => (
           <Row key={i.id} item={i} update={update} exists={exists} notify={notify} onError={onError} inUse={i.id === inUseId} />
         ))}
       </ul>
       {archived.length > 0 && (
-        <div className="mt-3 border-t border-slate-200 pt-3">
-          <button className="text-sm text-slate-500 underline" onClick={() => setShowArchived(!showArchived)}>
+        <div className="mt-3 border-t border-slate-200 dark:border-slate-700 pt-3">
+          <button className="text-sm text-slate-500 dark:text-slate-400 underline" onClick={() => setShowArchived(!showArchived)}>
             {showArchived ? 'הסתרת' : 'הצגת'} פריטים בארכיון ({archived.length})
           </button>
           {showArchived && (
-            <ul className="mt-2 divide-y divide-slate-100">
+            <ul className="mt-2 divide-y divide-slate-100 dark:divide-slate-800">
               {archived.map((i) => (
                 <Row key={i.id} item={i} update={update} exists={exists} notify={notify} onError={onError} />
               ))}
@@ -87,7 +87,7 @@ function Row({ item, update, exists, notify, onError, inUse }) {
   }
   return (
     <li className="flex items-center gap-2 py-2">
-      <span className={`flex-1 ${item.is_active ? 'text-slate-900' : 'text-slate-400 line-through'}`}>{item.name}</span>
+      <span className={`flex-1 ${item.is_active ? 'text-slate-900 dark:text-slate-100' : 'text-slate-400 dark:text-slate-500 line-through'}`}>{item.name}</span>
       {item.is_active && <button className="btn-ghost text-sm" onClick={() => setEditing(true)}>שינוי שם</button>}
       <button className="btn-ghost text-sm" onClick={toggle}>{item.is_active ? 'העברה לארכיון' : 'שחזור'}</button>
     </li>

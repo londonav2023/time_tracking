@@ -7,6 +7,7 @@ import Dashboard from './components/Dashboard.jsx';
 import Reports from './components/Reports.jsx';
 import Settings from './components/Settings.jsx';
 import { Spinner } from './components/ui.jsx';
+import { ThemeToggle } from './theme.jsx';
 
 const TABS = [
   { id: 'dashboard', label: 'טיימר', icon: '⏱' },
@@ -45,26 +46,27 @@ function Main({ user }) {
 
   return (
     <div className="mx-auto min-h-screen max-w-5xl pb-24 sm:pb-8">
-      <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/90 backdrop-blur">
+      <header className="sticky top-0 z-30 border-b border-slate-200 dark:border-slate-700 bg-white/90 dark:bg-slate-900/90 backdrop-blur">
         <div className="flex items-center justify-between gap-3 px-4 py-3">
           <div className="flex items-center gap-2">
             <img src={`${import.meta.env.BASE_URL}icon.svg`} alt="" className="h-8 w-8" />
-            <span className="text-lg font-bold text-slate-900">מעקב שעות</span>
+            <span className="text-lg font-bold text-slate-900 dark:text-slate-100">מעקב שעות</span>
           </div>
           <nav className="hidden gap-1 sm:flex">
             {TABS.map((t) => (
-              <button key={t.id} onClick={() => setTab(t.id)} className={`btn px-3 py-2 ${tab === t.id ? 'bg-teal-50 text-teal-800' : 'text-slate-600 hover:bg-slate-100'}`}>
+              <button key={t.id} onClick={() => setTab(t.id)} className={`btn px-3 py-2 ${tab === t.id ? 'bg-teal-50 dark:bg-teal-950 text-teal-800 dark:text-teal-300' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'}`}>
                 {t.label}
               </button>
             ))}
           </nav>
-          <div className="flex items-center gap-2 text-sm text-slate-500">
+          <div className="flex items-center gap-2 text-sm text-slate-500 dark:text-slate-400">
             <span className="hidden max-w-48 truncate md:inline" dir="ltr">{user.email}</span>
+            <ThemeToggle />
             <button className="btn-ghost text-sm" onClick={() => api.signOut()}>יציאה</button>
           </div>
         </div>
         {isDemoMode && (
-          <div className="bg-amber-100 px-4 py-1.5 text-center text-xs text-amber-900">
+          <div className="bg-amber-100 dark:bg-amber-900/70 px-4 py-1.5 text-center text-xs text-amber-900 dark:text-amber-100">
             מצב הדגמה — הנתונים נשמרים מקומית בדפדפן זה בלבד ואינם מסונכרנים לענן.
           </div>
         )}
@@ -75,9 +77,9 @@ function Main({ user }) {
       </main>
 
       {/* Bottom tab bar for one-handed mobile use */}
-      <nav className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-3 border-t border-slate-200 bg-white pb-[env(safe-area-inset-bottom)] sm:hidden">
+      <nav className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-3 border-t border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 pb-[env(safe-area-inset-bottom)] sm:hidden">
         {TABS.map((t) => (
-          <button key={t.id} onClick={() => setTab(t.id)} className={`flex flex-col items-center gap-0.5 py-2.5 text-xs ${tab === t.id ? 'text-teal-700 font-bold' : 'text-slate-500'}`}>
+          <button key={t.id} onClick={() => setTab(t.id)} className={`flex flex-col items-center gap-0.5 py-2.5 text-xs ${tab === t.id ? 'text-teal-700 dark:text-teal-400 font-bold' : 'text-slate-500 dark:text-slate-400'}`}>
             <span className="text-xl leading-none">{t.icon}</span>
             {t.label}
           </button>
@@ -85,7 +87,7 @@ function Main({ user }) {
       </nav>
 
       {toast && (
-        <div role="status" className={`fixed inset-x-4 bottom-20 z-50 mx-auto max-w-md rounded-xl px-4 py-3 text-center text-sm text-white shadow-lg sm:bottom-6 ${toast.kind === 'error' ? 'bg-red-600' : 'bg-slate-800'}`}>
+        <div role="status" className={`fixed inset-x-4 bottom-20 z-50 mx-auto max-w-md rounded-xl px-4 py-3 text-center text-sm text-white shadow-lg sm:bottom-6 ${toast.kind === 'error' ? 'bg-red-600' : 'bg-slate-800 dark:bg-slate-700'}`}>
           {toast.msg}
         </div>
       )}
